@@ -119,3 +119,10 @@ def test_an_old_alert_gives_its_place_to_a_newer_one_and_hides_the_card_when_it_
     m = module((None, "offline"), hide_after_days=1, hide_when_empty=True)
     asyncio.run(m.render())  # a failed fetch still shows
     assert m.render_template.call_args.kwargs["error"] == "Error loading crisis alerts"
+
+
+def test_text_alignment_is_left_unless_set_to_center_or_right():
+    for config, shown in [({}, "left"), ({"align": "center"}, "center"), ({"align": "right"}, "right"), ({"align": "bogus"}, "left")]:
+        m = module((API_DATA, None), **config)
+        asyncio.run(m.render())
+        assert m.render_template.call_args.kwargs["align"] == shown

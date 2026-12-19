@@ -64,6 +64,8 @@ class KrisinformationModule:
         self.county = config.get("county", "")
         self.max_items = config.get("max_items", 3)
         self.show_preamble = config.get("show_preamble", True)
+        align = config.get("align", "left")
+        self.align = align if align in ("left", "center", "right") else "left"
         self.hide_when_empty = config.get("hide_when_empty", False)
         self.hide_after_days = config.get("hide_after_days", 0)
 
@@ -82,5 +84,6 @@ class KrisinformationModule:
             "widget.html",
             alerts=alerts,
             show_preamble=self.show_preamble,
+            align=self.align,
             error=self.translate("error_fetching", "Error loading crisis alerts") if data is None else None,
         )
